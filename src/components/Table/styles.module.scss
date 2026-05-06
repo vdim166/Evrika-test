@@ -1,0 +1,66 @@
+@use "@/styles/tokens" as *;
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+
+  border-radius: 6px;
+  border: 1px solid $color-border-secondary;
+
+  th:first-child {
+    border-top-left-radius: 6px;
+  }
+
+  th:last-child {
+    border-top-right-radius: 6px;
+  }
+
+  th {
+    border-bottom: 1px solid $color-border-secondary;
+    border-right: 1px solid $color-border-secondary;
+    text-align: left;
+    color: $color-content-primary;
+    font-family: Inter;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+
+    padding-inline: 8px;
+    background-color: $color-background-primary;
+    height: 40px;
+  }
+
+  td {
+    border-bottom: 1px solid $colors-border-primary;
+    border-right: 1px solid $colors-border-primary;
+
+    font-family: Inter;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    padding-inline: 8px;
+    color: $color-content-secondary;
+    height: 40px;
+  }
+
+  th:last-child,
+  td:last-child {
+    border-right: none;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  td:last-child,
+  th:last-child {
+    width: 1%;
+    white-space: nowrap;
+  }
+}
