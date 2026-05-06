@@ -1,0 +1,60 @@
+@use "@/styles/tokens" as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &.disabled {
+    .label {
+      color: $color-content-disabled;
+    }
+  }
+}
+
+.label {
+  font-family: Inter;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  color: $color-content-secondary;
+}
+
+.input {
+  box-shadow: 0px 0px 0px 0px #00000000 inset;
+  border: 1px solid $color-neutral-dark-20;
+  outline: none;
+  height: 32px;
+  border-radius: 4px;
+  padding-left: 12px;
+  padding-right: 8px;
+
+  font-family: Inter;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  color: $color-content-primary;
+
+  &:hover {
+    border-color: $color-neutral-dark-40;
+  }
+
+  &:focus {
+    border-color: $color-accent-500;
+  }
+
+  &.error {
+    border-color: $color-text-field-error;
+  }
+
+  &:disabled {
+    color: $color-content-disabled;
+    border-color: $color-neutral-dark-5;
+    background-color: $color-neutral-dark-5;
+  }
+}
