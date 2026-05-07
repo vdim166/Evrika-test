@@ -10,8 +10,19 @@ type UserContextType = {
 
 const UserContext = createContext<UserContextType | null>(null);
 
+const mockData: User[] = [
+  {
+    id: "1",
+    lastName: "Петров",
+    firstName: "Петр",
+    patronymic: "Сергеевич",
+    email: "petrov_ps@mail.com",
+    login: "petrov_ps",
+  },
+];
+
 export const UserProvider = ({ children }: { children: ReactNode }) => {
-  const [users, setUsers] = useState<User[]>([]);
+  const [users, setUsers] = useState<User[]>(mockData);
 
   const addUser = (user: User) => {
     setUsers((prev) => [...prev, user]);

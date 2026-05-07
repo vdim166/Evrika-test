@@ -4,7 +4,11 @@ import styles from "./styles.module.scss";
 import { EditIcon } from "../../shared/ui/icons/EditIcon";
 import { DeleteIcon } from "../../shared/ui/icons/DeleteIcon";
 
-export const ActionMenu = () => {
+type ActionMenuProps = {
+  onSelect: (action: "edit" | "delete") => void;
+};
+
+export const ActionMenu = ({ onSelect }: ActionMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -22,6 +26,11 @@ export const ActionMenu = () => {
     };
   }, []);
 
+  const handleSelect = (action: "edit" | "delete") => {
+    setIsOpen(false);
+    onSelect(action);
+  };
+
   return (
     <div className={styles.wrapper} ref={menuRef}>
       <button
@@ -32,11 +41,17 @@ export const ActionMenu = () => {
       </button>
       {isOpen && (
         <div className={styles.dropdown}>
-          <button className={styles.menuItem}>
+          <button
+            className={styles.menuItem}
+            onClick={() => handleSelect("edit")}
+          >
             <EditIcon />
             <span>Редактировать</span>
           </button>
-          <button className={styles.menuItem}>
+          <button
+            className={styles.menuItem}
+            onClick={() => handleSelect("delete")}
+          >
             <DeleteIcon />
             <span>Удалить</span>
           </button>
