@@ -1,0 +1,32 @@
+@use "@/styles/tokens" as *;
+
+.main {
+  padding-top: 18px;
+  padding-inline: 24px;
+  padding-bottom: 24px;
+}
+
+.modalName {
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  color: $color-content-primary;
+}
+
+.fields {
+  width: 472px;
+  margin-top: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.buttons {
+  margin-top: 40px;
+
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+}

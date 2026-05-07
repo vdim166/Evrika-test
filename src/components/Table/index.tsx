@@ -1,4 +1,4 @@
-import { ActionMenu } from "./ActionMenu";
+import { ActionMenu } from "../ActionMenu";
 import styles from "./styles.module.scss";
 
 export const Table = () => {

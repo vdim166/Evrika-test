@@ -1,23 +1,6 @@
-@use "@/styles/tokens" as *;
-
 .main {
   margin: 40px 52px;
   display: flex;
   flex-direction: column;
   gap: 24px;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  h2 {
-    font-family: Inter;
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 20px;
-    line-height: 20px;
-    letter-spacing: 0px;
-
-    color: $color-black;
-  }
 }

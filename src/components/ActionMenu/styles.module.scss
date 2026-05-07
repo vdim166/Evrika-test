@@ -1,0 +1,87 @@
+@use "@/styles/tokens" as *;
+
+.wrapper {
+  position: relative;
+}
+
+.actionMenu {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+  border: none;
+  border-radius: 4px;
+  background-color: transparent;
+  cursor: pointer;
+
+  &:hover,
+  &:active,
+  &.open {
+    background-color: $colors-accent-500-alpha-15;
+
+    circle {
+      stroke: $color-accent-600;
+    }
+  }
+}
+
+.dropdown {
+  position: absolute;
+
+  top: 30px;
+  right: calc(100% - 25px);
+
+  background: $color-white-100;
+  border: 1px solid $colors-border-primary;
+  border-radius: 6px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  box-shadow: 0px -8px 20px 0px #19294e0f;
+
+  box-shadow: 0px 4px 16px 0px #19294e14;
+
+  padding: 4px;
+
+  display: flex;
+  flex-direction: column;
+
+  z-index: 100;
+}
+
+.menuItem {
+  padding: 10px 12px;
+  border: none;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: $color-content-secondary;
+  font-family: Inter;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+
+  path {
+    stroke: $color-content-secondary;
+  }
+
+  &:hover {
+    cursor: pointer;
+    color: $color-accent-600;
+    path {
+      stroke: $color-accent-600;
+    }
+  }
+
+  &:active {
+    color: $color-accent-700;
+    path {
+      stroke: $color-accent-700;
+    }
+  }
+}

@@ -1,0 +1,47 @@
+@use "@/styles/tokens" as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: $color-neutral-dark-20;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+}
+
+.modal {
+  background: $color-white-100;
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 400px;
+  position: relative;
+}
+
+.cross {
+  border: none;
+  background-color: transparent;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+
+  path {
+    stroke: $color-content-secondary;
+  }
+
+  &:hover {
+    cursor: pointer;
+
+    path {
+      stroke: $color-neutral-dark-20;
+    }
+  }
+
+  &:active {
+    path {
+      stroke: $color-neutral-dark-40;
+    }
+  }
+}
