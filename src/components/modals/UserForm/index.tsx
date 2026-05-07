@@ -11,8 +11,16 @@ type UserFormProps = {
   onSubmit: (data: User) => void;
 } & modalType;
 
+type FormErrors = {
+  lastName?: string;
+  firstName?: string;
+  patronymic?: string;
+  email?: string;
+  login?: string;
+};
+
 export const UserForm = ({ onSubmit, user, closeModal }: UserFormProps) => {
-  const [errors, setErrors] = useState<Record<string, boolean>>({});
+  const [errors, setErrors] = useState<FormErrors>({});
 
   const resetHandle = (
     e: MouseEvent<HTMLButtonElement, globalThis.MouseEvent>,
@@ -34,26 +42,26 @@ export const UserForm = ({ onSubmit, user, closeModal }: UserFormProps) => {
     const patronymic = String(formData.get("patronymic") || "");
     const login = String(formData.get("login") || "");
 
-    const errors: Record<string, boolean> = {};
+    const errors: FormErrors = {};
 
     if (!lastName.trim()) {
-      errors.lastName = true;
+      errors.lastName = "Обязательное поле";
     }
 
     if (!firstName.trim()) {
-      errors.firstName = true;
+      errors.firstName = "Обязательное поле";
     }
 
     if (!patronymic.trim()) {
-      errors.patronymic = true;
+      errors.patronymic = "Обязательное поле";
     }
 
     if (!login.trim()) {
-      errors.login = true;
+      errors.login = "Обязательное поле";
     }
 
     if (!email.trim() || !email.includes("@")) {
-      errors.email = true;
+      errors.email = "Обязательное поле или некорректный email";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -63,11 +71,11 @@ export const UserForm = ({ onSubmit, user, closeModal }: UserFormProps) => {
 
     const payload = {
       id: user?.id ?? crypto.randomUUID(),
-      lastName: String(formData.get("lastName") || ""),
-      firstName: String(formData.get("firstName") || ""),
-      patronymic: String(formData.get("patronymic") || ""),
-      email: String(formData.get("email") || ""),
-      login: String(formData.get("login") || ""),
+      lastName,
+      firstName,
+      patronymic,
+      email,
+      login,
     };
 
     onSubmit(payload);
@@ -83,31 +91,31 @@ export const UserForm = ({ onSubmit, user, closeModal }: UserFormProps) => {
           <TextField
             label="Фамилия"
             name="lastName"
-            error={errors.lastName}
+            error={!!errors.lastName}
             defaultValue={user?.lastName}
           />
           <TextField
             label="Имя"
             name="firstName"
-            error={errors.firstName}
+            error={!!errors.firstName}
             defaultValue={user?.firstName}
           />
           <TextField
             label="Отчество"
             name="patronymic"
-            error={errors.patronymic}
+            error={!!errors.patronymic}
             defaultValue={user?.patronymic}
           />
           <TextField
             label="E-mail"
             name="email"
-            error={errors.email}
+            error={!!errors.email}
             defaultValue={user?.email}
           />
           <TextField
             label="Логин"
             name="login"
-            error={errors.login}
+            error={!!errors.login}
             defaultValue={user?.login}
           />
         </div>
