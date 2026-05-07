@@ -3,9 +3,10 @@ import { MenuIcon } from "../../shared/ui/icons/MenuIcon";
 import styles from "./styles.module.scss";
 import { EditIcon } from "../../shared/ui/icons/EditIcon";
 import { DeleteIcon } from "../../shared/ui/icons/DeleteIcon";
+import { MODAL_STATES } from "../modals/UserForm/consts";
 
 type ActionMenuProps = {
-  onSelect: (action: "edit" | "delete") => void;
+  onSelect: (action: keyof typeof MODAL_STATES) => void;
 };
 
 export const ActionMenu = ({ onSelect }: ActionMenuProps) => {
@@ -26,7 +27,7 @@ export const ActionMenu = ({ onSelect }: ActionMenuProps) => {
     };
   }, []);
 
-  const handleSelect = (action: "edit" | "delete") => {
+  const handleSelect = (action: keyof typeof MODAL_STATES) => {
     setIsOpen(false);
     onSelect(action);
   };
@@ -43,14 +44,14 @@ export const ActionMenu = ({ onSelect }: ActionMenuProps) => {
         <div className={styles.dropdown}>
           <button
             className={styles.menuItem}
-            onClick={() => handleSelect("edit")}
+            onClick={() => handleSelect(MODAL_STATES.EDIT)}
           >
             <EditIcon />
             <span>Редактировать</span>
           </button>
           <button
             className={styles.menuItem}
-            onClick={() => handleSelect("delete")}
+            onClick={() => handleSelect(MODAL_STATES.DELETE)}
           >
             <DeleteIcon />
             <span>Удалить</span>

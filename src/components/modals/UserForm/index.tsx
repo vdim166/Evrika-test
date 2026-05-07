@@ -1,13 +1,18 @@
 import { useState, type MouseEvent, type SubmitEvent } from "react";
 import styles from "./styles.module.scss";
-import { useUsers } from "../../../context/UserProvider";
 import { TextField } from "../../../shared/ui/TextField";
 import { Button } from "../../../shared/ui/Button";
 import type { modalType } from "../../../types/modalType";
+import type { User } from "../../../types/User";
 
-export const AddUserModal = ({ closeModal }: modalType) => {
+type UserFormProps = {
+  mode: "CREATE" | "EDIT";
+  user?: User;
+  onSubmit: (data: User) => void;
+} & modalType;
+
+export const UserForm = ({ onSubmit, user, closeModal }: UserFormProps) => {
   const [errors, setErrors] = useState<Record<string, boolean>>({});
-  const { addUser } = useUsers();
 
   const resetHandle = (
     e: MouseEvent<HTMLButtonElement, globalThis.MouseEvent>,
@@ -56,14 +61,16 @@ export const AddUserModal = ({ closeModal }: modalType) => {
       return;
     }
 
-    addUser({
-      id: crypto.randomUUID(),
-      lastName,
-      firstName,
-      patronymic,
-      email,
-      login,
-    });
+    const payload = {
+      id: user?.id ?? crypto.randomUUID(),
+      lastName: String(formData.get("lastName") || ""),
+      firstName: String(formData.get("firstName") || ""),
+      patronymic: String(formData.get("patronymic") || ""),
+      email: String(formData.get("email") || ""),
+      login: String(formData.get("login") || ""),
+    };
+
+    onSubmit(payload);
 
     closeModal();
   };
@@ -73,15 +80,36 @@ export const AddUserModal = ({ closeModal }: modalType) => {
 
       <form onSubmit={submitHandle}>
         <div className={styles.fields}>
-          <TextField label="Фамилия" name="lastName" error={errors.lastName} />
-          <TextField label="Имя" name="firstName" error={errors.firstName} />
+          <TextField
+            label="Фамилия"
+            name="lastName"
+            error={errors.lastName}
+            defaultValue={user?.lastName}
+          />
+          <TextField
+            label="Имя"
+            name="firstName"
+            error={errors.firstName}
+            defaultValue={user?.firstName}
+          />
           <TextField
             label="Отчество"
             name="patronymic"
             error={errors.patronymic}
+            defaultValue={user?.patronymic}
           />
-          <TextField label="E-mail" name="email" error={errors.email} />
-          <TextField label="Логин" name="login" error={errors.login} />
+          <TextField
+            label="E-mail"
+            name="email"
+            error={errors.email}
+            defaultValue={user?.email}
+          />
+          <TextField
+            label="Логин"
+            name="login"
+            error={errors.login}
+            defaultValue={user?.login}
+          />
         </div>
 
         <div className={styles.buttons}>

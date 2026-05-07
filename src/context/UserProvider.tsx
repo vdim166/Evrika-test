@@ -6,6 +6,7 @@ type UserContextType = {
 
   addUser: (user: User) => void;
   deleteUser: (id: string) => void;
+  editUser: (updatedUser: User) => void;
 };
 
 const UserContext = createContext<UserContextType | null>(null);
@@ -32,12 +33,19 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     setUsers((prev) => prev.filter((user) => user.id !== id));
   };
 
+  const editUser = (updatedUser: User) => {
+    setUsers((prev) =>
+      prev.map((user) => (user.id === updatedUser.id ? updatedUser : user)),
+    );
+  };
+
   return (
     <UserContext.Provider
       value={{
         users,
         addUser,
         deleteUser,
+        editUser,
       }}
     >
       {children}

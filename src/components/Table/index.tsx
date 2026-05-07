@@ -4,15 +4,20 @@ import { Modal } from "../../shared/ui/Modal";
 import { ActionMenu } from "../ActionMenu";
 import styles from "./styles.module.scss";
 import { DeleteUserModal } from "../modals/DeleteUserModal";
-type ActiveAction =
-  | { type: "edit"; userId: string }
-  | { type: "delete"; userId: string }
-  | null;
+import { UserForm } from "../modals/UserForm";
+import { MODAL_STATES } from "../modals/UserForm/consts";
+import type { User } from "../../types/User";
+
+type ActiveAction = { type: keyof typeof MODAL_STATES; userId: string } | null;
 
 export const Table = () => {
   const [activeAction, setActiveAction] = useState<ActiveAction>(null);
 
-  const { users } = useUsers();
+  const { users, editUser } = useUsers();
+
+  const editUserHandle = (data: User) => {
+    editUser(data);
+  };
 
   return (
     <>
@@ -54,11 +59,16 @@ export const Table = () => {
         isOpen={activeAction !== null}
         onClose={() => setActiveAction(null)}
       >
-        {/* {activeAction === "edit" && (
-          <EditModal closeModal={() => setActiveAction(null)} />
-        )} */}
+        {activeAction?.type === MODAL_STATES.EDIT && (
+          <UserForm
+            mode={MODAL_STATES.EDIT}
+            user={users.find((user) => activeAction.userId === user.id)}
+            onSubmit={editUserHandle}
+            closeModal={() => setActiveAction(null)}
+          />
+        )}
 
-        {activeAction?.type === "delete" && (
+        {activeAction?.type === MODAL_STATES.DELETE && (
           <DeleteUserModal
             id={activeAction.userId}
             closeModal={() => setActiveAction(null)}

@@ -4,7 +4,7 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  table-layout: auto;
+  table-layout: fixed;
 
   border-radius: 6px;
   border: 1px solid $color-border-secondary;
@@ -58,7 +58,7 @@
 
   td:last-child,
   th:last-child {
-    width: 1%;
+    width: 40px;
     white-space: nowrap;
   }
 }
